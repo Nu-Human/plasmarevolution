@@ -4,7 +4,7 @@
 Usage: python3 -I build.py <backup.json> [extra.json ...] <outdir> [--preview]
 --preview: replace YouTube iframes with link cards (artifact previews can't embed other sites).
 """
-import base64, html, json, os, re, sys
+import base64, html, json, os, re, shutil, sys
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 *srcs, out = args
@@ -291,6 +291,10 @@ def page(fname, title, desc, body):
 <meta name="claude:search" content="The Plasma Revolution website, a set of explanatory articles, application pages, blueprints and technology component pages about Keshe plasma technology. Readers browse articles and watch embedded video teachings. Clean white layout with a centred title and a top menu.">
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://www.plasmarevolution.org/{'' if fname == 'index.html' else fname}">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
@@ -368,6 +372,9 @@ for path, du in b['files'].items():
     full = os.path.join(out, rel)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'wb').write(base64.b64decode(du.split(',', 1)[1]))
+
+for icon in ('favicon.ico', 'favicon-32.png', 'icon-192.png', 'apple-touch-icon.png'):
+    shutil.copy(os.path.join(os.path.dirname(__file__), 'icons', icon), os.path.join(out, icon))
 
 if not preview:
     open(os.path.join(out, 'CNAME'), 'w').write('www.plasmarevolution.org\n')
