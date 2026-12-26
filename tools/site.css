@@ -107,3 +107,63 @@ main span[style*="width"]{max-width:100%}
 @media (max-width:1024px){main span[style*="width"]{width:auto!important;display:block}}
 a.wsite-button{display:inline-block;margin:6px 0 12px;padding:8px 18px;border:1px solid #bbb;border-radius:3px;color:#444;text-decoration:none;font-size:13px;letter-spacing:.03em}
 a.wsite-button:hover{background:#f2f2f2;color:#222}
+
+/* home page: headline and Keshe Coin button */
+.hero{text-align:center;margin:8px 0 26px}
+.hero-line{font:400 26px/1.3 Lora,Georgia,serif;color:#333;margin:0 0 16px}
+.hero-btn{display:block;background:#e8590c;color:#fff;text-decoration:none;border-radius:6px;padding:18px 22px;box-shadow:0 4px 14px rgba(232,89,12,.25)}
+.hero-btn:hover{background:#d14d06}
+.hero-btn:focus-visible{outline:3px solid #222;outline-offset:3px}
+.hero-big{display:block;font:600 26px/1.25 Raleway,sans-serif;letter-spacing:.01em}
+.hero-small{display:block;margin-top:6px;font-size:15px;line-height:1.45;opacity:.95}
+@media (max-width:600px){.hero-line{font-size:21px}.hero-big{font-size:21px}}
+
+/* Plasma 11 article */
+.kc-lead{font:400 20px/1.5 Lora,Georgia,serif;color:#333}
+.kc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 12px}
+.kc-tile{border:1px solid #e3e3e3;border-radius:6px;padding:16px 10px;text-align:center;background:#fafafa}
+.kc-tile span{display:block}
+.kc-age{font-size:13px;color:#666;text-transform:uppercase;letter-spacing:.04em}
+.kc-coins{font:600 28px/1.2 Raleway,sans-serif;color:#222;margin:6px 0 2px}
+.kc-eur{font-size:14px;color:#555}
+.kc-main{background:#e8590c;border-color:#e8590c}
+.kc-main .kc-age,.kc-main .kc-coins,.kc-main .kc-eur{color:#fff}
+@media (max-width:700px){.kc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kc-small{font-size:13.5px;color:#666}
+.kc-steps,.kc-list{padding-left:22px}
+.kc-steps li,.kc-list li{margin:6px 0}
+.kc-note{background:#fff4e6;border-left:4px solid #e8590c;padding:10px 14px}
+.kc-orgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kc-org{border:1px solid #e3e3e3;border-radius:6px;padding:4px 18px 8px}
+.kc-org h3{font:400 19px/1.3 Lora,Georgia,serif;margin:14px 0 6px}
+@media (max-width:700px){.kc-orgs{grid-template-columns:minmax(0,1fr)}}
+.kc-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+@media (max-width:700px){.kc-videos{grid-template-columns:minmax(0,1fr)}}
+.tg{margin:8px 0 14px}
+.tg-title{margin:0 0 6px;font-weight:600;color:#333}
+.tg iframe{max-width:100%!important;min-width:0!important}
+.kc-hero{width:46%;margin-top:0}
+.kc-hero img{border-radius:4px}
+.kc-tiles{clear:both}
+.hero{margin:18px 0 22px}
+/* banner in the warm gold tones of the photo backgrounds */
+.hero-btn{background:radial-gradient(ellipse at 50% 35%,#ddc597 0%,#c9b28b 45%,#a8926f 80%,#93805f 100%);color:#2a2016;box-shadow:0 3px 12px rgba(120,100,70,.28)}
+.hero-btn:hover{background:radial-gradient(ellipse at 50% 35%,#e4cda0 0%,#cfb890 45%,#ae9874 80%,#998563 100%)}
+.hero-small{opacity:1}
+/* banner matches the page: square corners, heading font, no floating shadow */
+.hero-btn{border-radius:0;box-shadow:none}
+.hero-big{font:400 28px/1.25 Lora,Georgia,serif;letter-spacing:0}
+@media (max-width:600px){.hero-big{font-size:22px}}
+.hero-small{font-size:20px;margin-top:4px}
+.hero-small strong{font-weight:700}
+@media (max-width:600px){.hero-small{font-size:17px}}
+.kc-videos>.tg:last-child:nth-child(odd){grid-column:1/-1}
+.kc-full img{display:block;width:100%;height:auto;max-width:none}
+/* organisation boxes: equal height, buttons on one line, equal space left and below */
+.kc-org{display:flex;flex-direction:column;padding:4px 20px 20px}
+.kc-org p:last-child{margin:auto 0 0;padding-top:10px}
+.kc-org p:last-child .wsite-button{margin:0}
+/* adult tile uses the same gold gradient as the home banner */
+.kc-main{background:radial-gradient(ellipse at 50% 35%,#ddc597 0%,#c9b28b 45%,#a8926f 80%,#93805f 100%);border-color:#a8926f}
+.kc-main .kc-age,.kc-main .kc-coins,.kc-main .kc-eur{color:#2a2016}
+.hero-btn{border-radius:6px}

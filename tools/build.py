@@ -66,6 +66,7 @@ ARTICLES = [
     ("plasma-8---can-plasma-water-resolve-diabetes-aids--cancer.html", "Plasma 8 - Can Plasma Water Resolve Diabetes, Aids & Cancer?", "First published 2016 · Updated 30 October 2016 and 30 October 2019"),
     ("plasma-9---cancer-malaria-and-aids-resolved.html", "Plasma 9 - Cancer Malaria and Aids Resolved", "First published 21 October 2016 · Updated 30 October 2019"),
     ("plasma-10---tokyo-university-trials.html", "Plasma 10 - Tokyo University Trials", "First published January 2017 · Updated 30 October 2019"),
+    ("plasma-11---keshe-coin.html", "Plasma 11 - The Keshe Coin", "First published 26 December 2026 · Last updated 26 December 2026"),
 ]
 APPLICATIONS = [("agriculture.html", "Agriculture"), ("radiation-clean-up.html", "Radiation Clean Up"),
                 ("water-decontamination.html", "Water Decontamination"), ("nano-coating.html", "Nano Coating")]
@@ -271,6 +272,28 @@ def home_cards(h):
     return h[:start] + '<div class="cards">' + '\n'.join(cards) + '</div>'
 
 
+def telegram(h):
+    def tg(m):
+        post, title = m.group(1), m.group(2)
+        if preview:
+            return (f'<div class="tg"><p class="tg-title">{esc(title)}</p><div class="video"><a href="https://t.me/{post}" target="_blank" rel="noopener">'
+                    f'<span class="play">▶</span><span>{"Read" if "announcement" in title else "Watch"} on Telegram<br><small>{"Shows" if "announcement" in title else "Plays"} here on the live site</small></span></a></div></div>')
+        return (f'<div class="tg"><p class="tg-title">{esc(title)}</p><script async src="https://telegram.org/js/telegram-widget.js?22" '
+                f'data-telegram-post="{post}" data-width="100%" data-userpic="false"></script>'
+                f'<noscript><a href="https://t.me/{post}">Watch on Telegram</a></noscript></div>')
+    return re.sub(r'<!--TG:([\w/]+):(.*?)-->', tg, h)
+
+
+HOME_COIN_PARA = ('This transformation will come at the cost of tremendous upheaval. The Keshe Foundation proposes the Keshe Coin, '
+    'underpinned by the technology itself, as the solution to help every man, woman and child weather that storm. '
+    '<a href="plasma-11---keshe-coin.html">Learn more...</a><br><br>')
+
+HOME_BANNER = '''<div class="hero">
+<a class="hero-btn" href="plasma-11---keshe-coin.html"><span class="hero-big">Free for you and every adult in the World: 30 Keshe Coin a year</span><span class="hero-small">valued by the Keshe Foundation at <strong>€30,000 per annum</strong>. Claim your share →</span></a>
+</div>
+'''
+
+
 def add_date(h, line):
     tag = f'<p class="dates">{esc(line)}</p>'
     m = re.search(r'</h2>', h)
@@ -342,6 +365,20 @@ for key, p in pages.items():
     body = transform(src_html)
     if fname == 'index.html':
         body = home_cards(body).replace('Tokyo University Trails', 'Tokyo University Trials')
+        upd = 'These articles have been edited &amp; updated in 2023 to reflect a better understanding of the subject matter after 7 years of study.'
+        assert upd in body, 'home update line not found'
+        body = body.replace(upd, 'These articles are edited &amp; updated from time to time to reflect a better understanding of the subject matter over years of study.')
+        # Keshe Coin banner goes at the top, above the opening bold line
+        lead = '<font><strong>The Plasma Revolution is about to change the path of human evolution. </strong></font><br><br>'
+        assert lead in body, 'home lead line not found'
+        # banner first, then the bold lead line underneath it
+        para = '<div class="paragraph" style="text-align:left">' + lead
+        assert para in body, 'home lead paragraph not found'
+        body = body.replace(para, HOME_BANNER + '<div class="paragraph" style="text-align:left">' + lead + HOME_COIN_PARA, 1)
+        p11 = 'plasma-11---keshe-coin.html'
+        body = re.sub(r'</article></div>$', '</article>\n<article class="card"><h2><a href="' + p11 + '">Plasma 11 - The Keshe Coin in Exchange for Peace</a></h2>'
+                      '<a class="pic" href="' + p11 + '" tabindex="-1"><img src="uploads/keshe-coin/keshe-coin-card.jpg" alt="" loading="lazy"></a>'
+                      '<div class="paragraph">A lifetime allocation of Keshe Coins for every human being who registers, free of charge – how it works and how to take part.</div></article></div>', body)
     if fname == 'plasma-8---can-plasma-water-resolve-diabetes-aids--cancer.html':
         # owner's edit (Dec 2026): update note reworded, spaceship-unit price paragraph removed
         new = ('<font>Update 30th October 2019: The best place to learn the basics is now: </font>'
@@ -358,6 +395,20 @@ for key, p in pages.items():
                  .replace('https://en.kfwiki.org/wiki/KF_Wiki', 'https://keshe.foundation/education/public-teachings')
                  .replace('July 1016', 'July 2016'))
     open(os.path.join(out, fname), 'w').write(page(fname, title, p.get('desc', ''), body))
+
+# new pages written for this site (not from the Weebly backup)
+NEW_PAGES = {'plasma-11---keshe-coin.html': ('Plasma 11 - The Keshe Coin - Plasma Revolution',
+             'The Keshe Coin: a lifetime allocation of coins for every person who registers, free of charge. How it works, the rules, and how to register.',
+             'plasma11.html')}
+for fname, (title, desc, srcfile) in NEW_PAGES.items():
+    body = open(os.path.join(os.path.dirname(__file__), srcfile)).read()
+    body = transform(telegram(body))
+    if fname in DATES:
+        body = add_date(body, DATES[fname])
+    open(os.path.join(out, fname), 'w').write(page(fname, title, desc, body))
+extra = os.path.join(os.path.dirname(__file__), 'extra')
+if os.path.isdir(extra):
+    shutil.copytree(extra, out, dirs_exist_ok=True)
 
 for old, new in REDIRECTS.items():
     open(os.path.join(out, old), 'w').write(f'''<!DOCTYPE html>
