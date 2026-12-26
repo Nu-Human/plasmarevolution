@@ -56,3 +56,29 @@
   const mark = img => { if (img.naturalWidth && img.naturalWidth < 160) img.classList.add('tiny'); };
   for (const img of document.querySelectorAll('main img')) img.complete ? mark(img) : img.addEventListener('load', () => mark(img));
 }
+
+// click-to-play YouTube: privacy-enhanced player, no related videos from other channels, back to thumbnail when finished
+(function(){
+  function thumb(box){
+    var id=box.getAttribute('data-id');
+    box.innerHTML='<button type="button" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)"><span class="play">▶</span></button>';
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.yt-lite button'); if(!btn) return;
+    var box=btn.parentNode, id=box.getAttribute('data-id');
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    f.title='Video'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    box.innerHTML=''; box.appendChild(f);
+    f.addEventListener('load',function(){
+      try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:id,channel:'widget'}),'*');}catch(_){}
+    });
+  });
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin||'')) return;
+    var d; try{d=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(_){return;}
+    var ended=(d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0);
+    if(!ended) return;
+    document.querySelectorAll('.yt-lite iframe').forEach(function(f){ if(f.contentWindow===e.source) thumb(f.parentNode); });
+  });
+})();

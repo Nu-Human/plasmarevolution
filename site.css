@@ -167,3 +167,7 @@ a.wsite-button:hover{background:#f2f2f2;color:#222}
 .kc-main{background:radial-gradient(ellipse at 50% 35%,#ddc597 0%,#c9b28b 45%,#a8926f 80%,#93805f 100%);border-color:#a8926f}
 .kc-main .kc-age,.kc-main .kc-coins,.kc-main .kc-eur{color:#2a2016}
 .hero-btn{border-radius:6px}
+/* click-to-play video: own thumbnail, no YouTube bar until played */
+.yt-lite button{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat}
+.yt-lite button .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(232,200,140,.92);color:#2a2016;font-size:26px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .15s}
+.yt-lite button:hover .play{transform:translate(-50%,-50%) scale(1.08)}

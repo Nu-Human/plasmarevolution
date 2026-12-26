@@ -213,12 +213,19 @@ def fix_plasma4(h):
     return re.sub(r'(<br>\s*){6,}', f'</div><div class="wsite-image" style="text-align:center"><img src="{img}" alt="Aquaponics system"></div><div class="paragraph">', h, count=1)
 
 
+lite_page = False
+
+
 def transform(h):
     # YouTube embeds
     def ifr(m):
         vid = REPLACE.get(m.group(1), m.group(1))
         if preview or vid in NOEMBED:
             return video_card(vid)
+        if lite_page:
+            # our own thumbnail first; the player loads only on click, and resets to the thumbnail at the end
+            return (f'<div class="video yt-lite" data-id="{vid}"><button type="button" aria-label="Play video" '
+                    f'style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"><span class="play">▶</span></button></div>')
         return (f'<div class="video"><iframe src="https://www.youtube.com/embed/{vid}" title="YouTube video" '
                 f'loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>')
     h = video_grids(h)
@@ -402,7 +409,9 @@ NEW_PAGES = {'plasma-11---keshe-coin.html': ('Plasma 11 - The Keshe Coin - Plasm
              'plasma11.html')}
 for fname, (title, desc, srcfile) in NEW_PAGES.items():
     body = open(os.path.join(os.path.dirname(__file__), srcfile)).read()
+    lite_page = True
     body = transform(telegram(body))
+    lite_page = False
     if fname in DATES:
         body = add_date(body, DATES[fname])
     open(os.path.join(out, fname), 'w').write(page(fname, title, desc, body))
