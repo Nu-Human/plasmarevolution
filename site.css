@@ -171,3 +171,20 @@ a.wsite-button:hover{background:#f2f2f2;color:#222}
 .yt-lite button{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat}
 .yt-lite button .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(232,200,140,.92);color:#2a2016;font-size:26px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .15s}
 .yt-lite button:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+/* registration panel: the main purpose of the Plasma 11 page */
+.kc-panel{clear:both;border:1px solid #e3e3e3;border-top:5px solid #c9b28b;border-radius:6px;background:#fafafa;padding:6px 28px 22px;margin:22px 0 28px}
+.kc-panel h2{margin-top:18px}
+.kc-panel .kc-note{background:#fff}
+.kc-panel img{max-width:100%;height:auto}
+@media (max-width:600px){.kc-panel{padding:4px 16px 16px}}
+/* passport / photo ID notice: stands out in the panel */
+.kc-panel .kc-id{display:flex;align-items:center;gap:16px;background:radial-gradient(ellipse at 50% 35%,#ddc597 0%,#c9b28b 45%,#a8926f 80%,#93805f 100%);border:0;border-left:6px solid #6e5c42;border-radius:6px;padding:16px 20px;margin:18px 0 8px;color:#2a2016;font-size:18px;line-height:1.4}
+.kc-id-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2a2016;color:#ecd9ae;font:700 20px/1 Lora,Georgia,serif}
+@media (max-width:600px){.kc-panel .kc-id{font-size:16px;padding:14px 14px;gap:12px}}
+/* registration panel v2: panel stands out, title leads, note defined but calm */
+.kc-panel{background:#f8f2e6;border:1px solid #d9c7a3;border-top:6px solid #b39d78;box-shadow:0 2px 10px rgba(120,100,70,.12)}
+.kc-panel h2.kc-panel-title{font-size:38px;line-height:1.2;color:#2a2016;margin:20px 0 8px}
+.kc-panel h2:not(.kc-panel-title){font-size:24px}
+.kc-panel .kc-id{background:#fff;border:1px solid #e2d4b8;border-left:4px solid #a8926f;border-radius:4px;padding:12px 16px;margin:16px 0 6px;font-size:inherit;color:inherit;gap:12px}
+.kc-id-icon{width:24px;height:24px;font-size:14px;background:#a8926f;color:#fff}
+@media (max-width:600px){.kc-panel h2.kc-panel-title{font-size:30px}.kc-panel .kc-id{font-size:inherit;padding:12px}}
