@@ -66,7 +66,7 @@ ARTICLES = [
     ("plasma-8---can-plasma-water-resolve-diabetes-aids--cancer.html", "Plasma 8 - Can Plasma Water Resolve Diabetes, Aids & Cancer?", "First published 2016 · Updated 30 October 2016 and 30 October 2019"),
     ("plasma-9---cancer-malaria-and-aids-resolved.html", "Plasma 9 - Cancer Malaria and Aids Resolved", "First published 21 October 2016 · Updated 30 October 2019"),
     ("plasma-10---tokyo-university-trials.html", "Plasma 10 - Tokyo University Trials", "First published January 2017 · Updated 30 October 2019"),
-    ("plasma-11---keshe-coin.html", "Plasma 11 - The Keshe Coin", "First published 26 December 2026 · Last updated 26 December 2026"),
+    ("plasma-11---keshe-coin.html", "Plasma 11 - The Keshe Coin", "First published 26 December 2026 · Last updated 31 December 2026"),
 ]
 APPLICATIONS = [("agriculture.html", "Agriculture"), ("radiation-clean-up.html", "Radiation Clean Up"),
                 ("water-decontamination.html", "Water Decontamination"), ("nano-coating.html", "Nano Coating")]
